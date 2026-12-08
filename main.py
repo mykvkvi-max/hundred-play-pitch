@@ -15,7 +15,15 @@ PITCH = (
 )
 
 
+def validate() -> None:
+    lines = PITCH.strip().split("\n")
+    assert len(lines) == 4, f"expected 4 lines, got {len(lines)}"
+    assert len(PITCH) <= 800, f"expected <=800 chars, got {len(PITCH)}"
+    assert len(PITCH.split()) <= 120, f"expected <=120 words, got {len(PITCH.split())}"
+
+
 def main() -> None:
+    validate()
     out_path = "/output/entry.txt"
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as f:
